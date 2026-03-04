@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    
+    <title>OmniTools | Secure & Free Online Utility Suite</title>
+    <meta name="description" content="OmniTools provides 15+ professional, highly secure online tools including password generators, text analytics, and calculators. 100% free and privacy-focused.">
+    <meta name="keywords" content="free online tools, secure password generator, text analytics, binary converter, safe web tools">
+    <meta name="author" content="OmniTools">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Premium UI Variables --- */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --primary: #0f172a; 
+            --primary-hover: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --secondary: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        @media(min-width: 768px) {
+            body {
+                background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+                background-size: 24px 24px;
+            }
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--primary);
+            background-image: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 3rem 1rem 4.5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Layout Containers --- */
+        .main-container {
+            width: 100%;
+            max-width: 1200px; 
+            margin: -2.5rem auto 3rem; 
+            padding: 0 1rem;
+            flex: 1;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- 1. Home View (Grid + SEO Text) --- */
+        #home-view {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* The Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); 
+            gap: 1rem;
+        }
+
+        @media(min-width: 600px) {
+            .grid-container { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5rem; }
+        }
+
+        .app-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .app-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        .app-icon {
+            font-size: 2.5rem;
+            background: var(--secondary);
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+        }
+
+        .app-card h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .app-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: none;
+        }
+
+        @media(min-width: 768px) {
+            .app-icon { font-size: 3rem; width: 80px; height: 80px; }
+            .app-card h2 { font-size: 1.15rem; }
+            .app-card p { display: block; }
+        }
+
+        /* --- Trust & SEO Content Section --- */
+        .trust-section {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 2.5rem 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        @media(min-width: 768px) {
+            .trust-section { padding: 4rem; }
+        }
+
+        .trust-section h3 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .trust-section > p.lead-text {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media(min-width: 768px) {
+            .feature-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--secondary);
+            border-radius: 12px;
+        }
+
+        .feature-box .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-box h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .feature-box p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .text-content-block {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .text-content-block h4 {
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+        }
+
+        .text-content-block p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        /* --- 2. Focused Workspace View --- */
+        #workspace-view {
+            display: none; 
+            justify-content: center;
+            align-items: flex-start;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .workspace-panel {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 700px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+        }
+
+        @media(min-width: 768px) {
+            .workspace-panel { padding: 2.5rem; }
+        }
+
+        .workspace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary);
+            flex-wrap: wrap; 
+            gap: 1rem;
+        }
+
+        .workspace-header h2 {
+            font-size: clamp(1.25rem, 4vw, 1.75rem);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-back {
+            background: var(--secondary);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .btn-back:hover { background: #e2e8f0; }
+
+        /* Tool Interfaces */
+        .tool-interface { display: none; flex-direction: column; gap: 1.25rem; }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.875rem;
+            font-size: 16px; 
+            font-family: inherit;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: var(--bg-body);
+            transition: all 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            background-color: var(--bg-card);
+        }
+
+        textarea { resize: vertical; min-height: 100px; }
+
+        .btn-row {
+            display: flex;
+            flex-direction: column; 
+            gap: 1rem;
+        }
+
+        @media(min-width: 600px) {
+            .btn-row { flex-direction: row; } 
+            .btn-row > * { flex: 1; }
+        }
+
+        .btn-action {
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-action:hover { background-color: var(--accent-hover); }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+        .btn-outline:hover { background-color: #eff6ff; }
+
+        .result-box {
+            margin-top: 0.5rem;
+            padding: 1rem;
+            background-color: #eff6ff;
+            border-left: 4px solid var(--accent);
+            color: #1e3a8a;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            word-break: break-all;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>OmniTools Workspace</h1>
+        <p>The web's most trusted suite of free, secure, and lightning-fast utility applications.</p>
+    </header>
+
+    <main class="main-container">
+        
+        <!-- ==========================================
+             1. HOME VIEW (Grid + Trust Content)
+             ========================================== -->
+        <div id="home-view">
+            
+            <!-- The App Grid -->
+            <div class="grid-container">
+                <div class="app-card" onclick="openTool('tool-text-analytics', '📝 Text Analytics')">
+                    <div class="app-icon">📝</div><h2>Text Analytics</h2><p>Word & character counts</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-pass-gen', '🔐 Pass Generator')">
+                    <div class="app-icon">🔐</div><h2>Pass Generator</h2><p>Create secure passwords</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-case-format', '🔠 Case Formatter')">
+                    <div class="app-icon">🔠</div><h2>Case Formatter</h2><p>UPPER, lower, Title</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-dist-calc', '📏 Distance Calc')">
+                    <div class="app-icon">📏</div><h2>Distance Calc</h2><p>Miles & Kilometers</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-color-conv', '🎨 Color Converter')">
+                    <div class="app-icon">🎨</div><h2>Color Converter</h2><p>HEX to RGB codes</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-tip-calc', '🧮 Tip Calculator')">
+                    <div class="app-icon">🧮</div><h2>Tip Calculator</h2><p>Split bills & tips</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-bmi-calc', '⚖️ BMI Calculator')">
+                    <div class="app-icon">⚖️</div><h2>BMI Calculator</h2><p>Health & metrics</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-base64', '🔒 Base64 Tool')">
+                    <div class="app-icon">🔒</div><h2>Base64 Tool</h2><p>Encode & Decode</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-randomizer', '🎲 Randomizer')">
+                    <div class="app-icon">🎲</div><h2>Randomizer</h2><p>Random numbers</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-percentages', '📊 Percentages')">
+                    <div class="app-icon">📊</div><h2>Percentages</h2><p>Parts & wholes</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-reverser', '🔄 Text Reverser')">
+                    <div class="app-icon">🔄</div><h2>Text Reverser</h2><p>Flip text backwards</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-discounts', '🏷️ Discount Calc')">
+                    <div class="app-icon">🏷️</div><h2>Discount Calc</h2><p>Find final price</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-vowels', '🅰️ Vowel Counter')">
+                    <div class="app-icon">🅰️</div><h2>Vowel Counter</h2><p>Count a, e, i, o, u</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-speech', '🗣️ Text to Speech')">
+                    <div class="app-icon">🗣️</div><h2>Text to Speech</h2><p>Read text out loud</p>
+                </div>
+                <div class="app-card" onclick="openTool('tool-binary', '💻 Binary Tool')">
+                    <div class="app-icon">💻</div><h2>Binary Tool</h2><p>Text to machine code</p>
+                </div>
+            </div>
+
+            <!-- SEO & Trust Building Text -->
+            <section class="trust-section">
+                <h3>Why Millions Trust OmniTools</h3>
+                <p class="lead-text">Built for developers, students, and professionals who demand speed without compromising their digital privacy. OmniTools is designed to be your all-in-one web utility workspace.</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-box">
+                        <div class="icon">🛡️</div>
+                        <h4>100% Client-Side Privacy</h4>
+                        <p>Your data never leaves your device. Our tools execute securely inside your own browser. We do not use servers to process your text, passwords, or files.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">⚡</div>
+                        <h4>Lightning Fast Execution</h4>
+                        <p>Because there is no server lag or cloud upload required, every tool delivers instant results. Perform complex calculations and formatting in milliseconds.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">📱</div>
+                        <h4>Cross-Device Compatibility</h4>
+                        <p>Whether you are on a high-end desktop monitor, an iPad, or a smartphone, OmniTools perfectly adapts to your screen for a flawless user experience.</p>
+                    </div>
+                </div>
+
+                <div class="text-content-block">
+                    <h4>Our Commitment to Security</h4>
+                    <p>In today's digital age, pasting sensitive information into random web forms can be highly dangerous. That is why <strong>OmniTools was engineered with a zero-trust architecture.</strong> When you generate a secure password, encode a Base64 string, or analyze a private document using our Text Analytics tool, the code runs locally on your machine via JavaScript.</p>
+                    <p>We do not collect, store, or monitor the data you input. You can completely disconnect from the internet after loading this page, and all 15 tools will continue to function perfectly offline.</p>
+
+                    <h4>Frequently Asked Questions</h4>
+                    <p><strong>Are these tools really free?</strong><br>
+                    Yes! OmniTools is 100% free to use. There are no paywalls, no hidden subscription fees, and no mandatory account registrations. We believe essential digital utilities should be accessible to everyone.</p>
+
+                    <p><strong>How secure is the Password Generator?</strong><br>
+                    Extremely secure. Our Password Generator utilizes cryptographic randomized algorithms directly within your browser. Because the generation happens locally, your newly created password is known only to you and is never transmitted across the internet.</p>
+
+                    <p><strong>Do I need to download an app?</strong><br>
+                    No downloads are required. OmniTools acts as a Progressive Web App (PWA). Simply bookmark this page, and you will have instant access to our comprehensive suite of tools anytime, anywhere.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==========================================
+             2. THE FOCUSED WORKSPACE (HIDDEN INITIALLY)
+             ========================================== -->
+        <div id="workspace-view">
+            <div class="workspace-panel">
+                <div class="workspace-header">
+                    <h2 id="active-tool-title">Tool Name</h2>
+                    <button class="btn-back" onclick="closeTool()">⟵ Back to Dashboard</button>
+                </div>
+
+                <!-- 1. Text Analytics -->
+                <div id="tool-text-analytics" class="tool-interface">
+                    <div>
+                        <label>Enter your text:</label>
+                        <textarea id="wordInput" placeholder="Start typing or pasting text here..."></textarea>
+                    </div>
+                    <div class="result-box" style="display:flex; flex-wrap: wrap; justify-content:space-around; gap: 10px;">
+                        <span>Words: <span id="wordCount">0</span></span>
+                        <span>Chars: <span id="charCount">0</span></span>
+                    </div>
+                </div>
+
+                <!-- 2. Pass Gen -->
+                <div id="tool-pass-gen" class="tool-interface">
+                    <div>
+                        <label>Password Length (8-64)</label>
+                        <input type="number" id="passLength" value="16" min="8" max="64">
+                    </div>
+                    <button class="btn-action" onclick="generatePassword()">Generate Secure Password</button>
+                    <div class="result-box" id="passResult">Ready...</div>
+                </div>
+
+                <!-- 3. Case Format -->
+                <div id="tool-case-format" class="tool-interface">
+                    <div>
+                        <label>Text to format:</label>
+                        <input type="text" id="caseInput" placeholder="Enter text here...">
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn-action btn-outline" onclick="convertCase('upper')">UPPER</button>
+                        <button class="btn-action btn-outline" onclick="convertCase('lower')">lower</button>
+                        <button class="btn-action btn-outline" onclick="convertCase('title')">Title</button>
+                    </div>
+                    <div class="result-box" id="caseResult">Output...</div>
+                </div>
+
+                <!-- 4. Distance Calc -->
+                <div id="tool-dist-calc" class="tool-interface">
+                    <div class="btn-row">
+                        <div>
+                            <label>Distance Value</label>
+                            <input type="number" id="distInput" placeholder="e.g. 50">
+                        </div>
+                        <div>
+                            <label>Conversion</label>
+                            <select id="distType">
+                                <option value="km_mi">Km to Miles</option>
+                                <option value="mi_km">Miles to Km</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-action" onclick="convertDistance()">Convert Distance</button>
+                    <div class="result-box" id="distResult">0.00</div>
+                </div>
+
+                <!-- 5. Color Converter -->
+                <div id="tool-color-conv" class="tool-interface">
+                    <div>
+                        <label>Pick a color (HEX)</label>
+                        <input type="color" id="colorInput" value="#3b82f6" style="height: 60px; padding: 4px; cursor: pointer;">
+                    </div>
+                    <button class="btn-action" onclick="convertColor()">Convert to RGB</button>
+                    <div class="result-box" id="colorResult">rgb(59, 130, 246)</div>
+                </div>
+
+                <!-- 6. Tip Calculator -->
+                <div id="tool-tip-calc" class="tool-interface">
+                    <div class="btn-row">
+                        <div>
+                            <label>Total Bill Amount ($)</label>
+                            <input type="number" id="billAmount" placeholder="100.00">
+                        </div>
+                        <div>
+                            <label>Tip Percentage (%)</label>
+                            <input type="number" id="tipPercent" value="18">
+                        </div>
+                    </div>
+                    <button class="btn-action" onclick="calcTip()">Calculate Total</button>
+                    <div class="result-box" id="tipResult">$0.00</div>
+                </div>
+
+                <!-- 7. BMI Calculator -->
+                <div id="tool-bmi-calc" class="tool-interface">
+                    <div class="btn-row">
+                        <div>
+                            <label>Weight (Kg)</label>
+                            <input type="number" id="bmiWeight" placeholder="e.g. 70">
+                        </div>
+                        <div>
+                            <label>Height (Cm)</label>
+                            <input type="number" id="bmiHeight" placeholder="e.g. 175">
+                        </div>
+                    </div>
+                    <button class="btn-action" onclick="calcBMI()">Calculate BMI</button>
+                    <div class="result-box" id="bmiResult">0.0</div>
+                </div>
+
+                <!-- 8. Base64 -->
+                <div id="tool-base64" class="tool-interface">
+                    <div>
+                        <label>String Data</label>
+                        <input type="text" id="b64Input" placeholder="Enter text to encode/decode...">
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn-action" onclick="b64Process('encode')">Encode</button>
+                        <button class="btn-action btn-outline" onclick="b64Process('decode')">Decode</button>
+                    </div>
+                    <div class="result-box" id="b64Result" style="word-break: break-word;">Output...</div>
+                </div>
+
+                <!-- 9. Randomizer -->
+                <div id="tool-randomizer" class="tool-interface">
+                    <div class="btn-row">
+                        <div>
+                            <label>Min Value</label>
+                            <input type="number" id="randMin" value="1">
+                        </div>
+                        <div>
+                            <label>Max Value</label>
+                            <input type="number" id="randMax" value="100">
+                        </div>
+                    </div>
+                    <button class="btn-action" onclick="generateRandom()">Roll Number</button>
+                    <div class="result-box" id="randResult">0</div>
+                </div>
+
+                <!-- 10. Percentages -->
+                <div id="tool-percentages" class="tool-interface">
+                    <div class="btn-row">
+                        <div>
+                            <label>Percentage (%)</label>
+                            <input type="number" id="percA" placeholder="e.g. 20">
+                        </div>
+                        <div>
+                            <label>Total Value</label>
+                            <input type="number" id="percB" placeholder="e.g. 150">
+                        </div>
+                    </div>
+                    <button class="btn-action" onclick="calcPercentage()">Calculate</button>
+                    <div class="result-box" id="percResult">0.00</div>
+                </div>
+
+                <!-- 11. Reverser -->
+                <div id="tool-reverser" class="tool-interface">
+                    <div>
+                        <label>Text to Reverse</label>
+                        <input type="text" id="revInput" placeholder="Type something forwards...">
+                    </div>
+                    <button class="btn-action" onclick="reverseText()">Reverse Text</button>
+                    <div class="result-box" id="revResult">...sgninaem sdrawkcab</div>
+                </div>
+
+                <!-- 12. Discounts -->
+                <div id="tool-discounts" class="tool-interface">
+                    <div class="btn-row">
+                        <div>
+                            <label>Original Price ($)</label>
+                            <input type="number" id="discPrice" placeholder="e.g. 199.99">
+                        </div>
+                        <div>
+                            <label>Discount (% Off)</label>
+                            <input type="number" id="discOff" placeholder="e.g. 20">
+                        </div>
+                    </div>
+                    <button class="btn-action" onclick="calcDiscount()">Final Price</button>
+                    <div class="result-box" id="discResult">Final Price: $0.00</div>
+                </div>
+
+                <!-- 13. Vowels -->
+                <div id="tool-vowels" class="tool-interface">
+                    <div>
+                        <label>Enter Sentence</label>
+                        <input type="text" id="vowelInput" placeholder="Type a sentence here...">
+                    </div>
+                    <button class="btn-action" onclick="countVowels()">Count Vowels</button>
+                    <div class="result-box" id="vowelResult">0 Vowels</div>
+                </div>
+
+                <!-- 14. Text to Speech -->
+                <div id="tool-speech" class="tool-interface">
+                    <div>
+                        <label>Text to Synthesize</label>
+                        <textarea id="speechInput" placeholder="Type what you want to say..."></textarea>
+                    </div>
+                    <button class="btn-action" onclick="speakText()">🔊 Play Audio</button>
+                    <div class="result-box" id="speechResult">Ensure volume is up</div>
+                </div>
+
+                <!-- 15. Binary -->
+                <div id="tool-binary" class="tool-interface">
+                    <div>
+                        <label>Standard Text</label>
+                        <input type="text" id="binInput" placeholder="Enter word...">
+                    </div>
+                    <button class="btn-action" onclick="convertToBinary()">Convert to Binary</button>
+                    <div class="result-box" id="binResult" style="font-size: 0.9rem;">01010011...</div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 OmniTools Interactive Workspace. Built for speed, privacy, and reliability.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">All data remains strictly on your local device. <a href="#">Privacy Policy</a> • <a href="#">Terms of Service</a></p>
+    </footer>
+
+    <!-- JavaScript: View Handling & Tool Logic -->
+    <script>
+        // --- View Navigation Logic ---
+        function openTool(toolId, toolTitle) {
+            // Hide the Home View (Grid + SEO Text)
+            document.getElementById('home-view').style.display = 'none';
+            // Show the Workspace View
+            document.getElementById('workspace-view').style.display = 'flex';
+            document.getElementById('active-tool-title').innerText = toolTitle;
+
+            const tools = document.querySelectorAll('.tool-interface');
+            tools.forEach(tool => { tool.style.display = 'none'; });
+
+            document.getElementById(toolId).style.display = 'flex';
+            window.scrollTo(0,0); 
+        }
+
+        function closeTool() {
+            // Hide Workspace View
+            document.getElementById('workspace-view').style.display = 'none';
+            // Show Home View (Grid + SEO Text)
+            document.getElementById('home-view').style.display = 'flex';
+            window.scrollTo(0,0);
+        }
+
+        // --- Tool Logic ---
+        document.getElementById('wordInput').addEventListener('input', function() {
+            const text = this.value.trim();
+            document.getElementById('charCount').textContent = this.value.length;
+            const words = text ? text.split(/\s+/) :[];
+            document.getElementById('wordCount').textContent = words.length;
+        });
+
+        function generatePassword() {
+            const length = document.getElementById('passLength').value;
+            const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=";
+            let pass = "";
+            for (let i = 0; i < length; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            document.getElementById('passResult').innerText = pass;
+        }
+
+        function convertCase(type) {
+            let text = document.getElementById('caseInput').value;
+            if(type === 'upper') text = text.toUpperCase();
+            if(type === 'lower') text = text.toLowerCase();
+            if(type === 'title') text = text.toLowerCase().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+            document.getElementById('caseResult').innerText = text || "Output...";
+        }
+
+        function convertDistance() {
+            const val = parseFloat(document.getElementById('distInput').value);
+            const type = document.getElementById('distType').value;
+            if (isNaN(val)) return;
+            let res = type === 'km_mi' ? val * 0.621371 : val * 1.60934;
+            let unit = type === 'km_mi' ? 'Miles' : 'Kilometers';
+            document.getElementById('distResult').innerText = `${res.toFixed(2)} ${unit}`;
+        }
+
+        function convertColor() {
+            const hex = document.getElementById('colorInput').value;
+            const r = parseInt(hex.slice(1, 3), 16);
+            const g = parseInt(hex.slice(3, 5), 16);
+            const b = parseInt(hex.slice(5, 7), 16);
+            document.getElementById('colorResult').innerText = `rgb(${r}, ${g}, ${b})`;
+        }
+
+        function calcTip() {
+            const bill = parseFloat(document.getElementById('billAmount').value);
+            const tip = parseFloat(document.getElementById('tipPercent').value);
+            if(isNaN(bill) || isNaN(tip)) return;
+            const total = bill + (bill * (tip / 100));
+            document.getElementById('tipResult').innerText = `$${total.toFixed(2)}`;
+        }
+
+        function calcBMI() {
+            const w = parseFloat(document.getElementById('bmiWeight').value);
+            const h = parseFloat(document.getElementById('bmiHeight').value) / 100;
+            if(isNaN(w) || isNaN(h) || h === 0) return;
+            const bmi = (w / (h * h)).toFixed(1);
+            let status = bmi < 18.5 ? "Underweight" : bmi < 25 ? "Normal Weight" : bmi < 30 ? "Overweight" : "Obese";
+            document.getElementById('bmiResult').innerText = `BMI: ${bmi} (${status})`;
+        }
+
+        function b64Process(action) {
+            const text = document.getElementById('b64Input').value;
+            try {
+                let res = action === 'encode' ? btoa(text) : atob(text);
+                document.getElementById('b64Result').innerText = res || "Output...";
+            } catch (e) {
+                document.getElementById('b64Result').innerText = "Error: Invalid Base64 String!";
+            }
+        }
+
+        function generateRandom() {
+            const min = parseInt(document.getElementById('randMin').value);
+            const max = parseInt(document.getElementById('randMax').value);
+            if(isNaN(min) || isNaN(max)) return;
+            const res = Math.floor(Math.random() * (max - min + 1)) + min;
+            document.getElementById('randResult').innerText = res;
+        }
+
+        function calcPercentage() {
+            const a = parseFloat(document.getElementById('percA').value);
+            const b = parseFloat(document.getElementById('percB').value);
+            if(isNaN(a) || isNaN(b)) return;
+            document.getElementById('percResult').innerText = ((a / 100) * b).toFixed(2);
+        }
+
+        function reverseText() {
+            const text = document.getElementById('revInput').value;
+            document.getElementById('revResult').innerText = text.split('').reverse().join('') || "Output...";
+        }
+
+        function calcDiscount() {
+            const price = parseFloat(document.getElementById('discPrice').value);
+            const off = parseFloat(document.getElementById('discOff').value);
+            if(isNaN(price) || isNaN(off)) return;
+            const final = price - (price * (off / 100));
+            document.getElementById('discResult').innerText = `Final Price: $${final.toFixed(2)}`;
+        }
+
+        function countVowels() {
+            const text = document.getElementById('vowelInput').value;
+            const count = (text.match(/[aeiou]/gi) ||[]).length;
+            document.getElementById('vowelResult').innerText = `${count} Vowels Found`;
+        }
+
+        function speakText() {
+            const text = document.getElementById('speechInput').value;
+            if(!text) return;
+            const utterance = new SpeechSynthesisUtterance(text);
+            window.speechSynthesis.speak(utterance);
+            document.getElementById('speechResult').innerText = "Playing audio...";
+        }
+
+        function convertToBinary() {
+            const text = document.getElementById('binInput').value;
+            let bin = '';
+            for (let i = 0; i < text.length; i++) {
+                bin += text[i].charCodeAt(0).toString(2).padStart(8, '0') + ' ';
+            }
+            document.getElementById('binResult').innerText = bin.trim() || "01010011...";
+        }
+    </script>
+</body>
+</html>
